@@ -34,4 +34,58 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+// @import "@ionic/angular/css/palettes/dark.system.css";
+
+
+ion-button {
+  height: 45px;
+}
+
+.btn-size {
+  margin-bottom: 30px;
+}
+
+#logo {
+  width: 80%;
+}
+
+.title-default {
+  text-transform: uppercase;
+  width: 80%;
+  font-size: 15px;
+}
+
+h5 {
+  font-family: 'Quicksand SemiBold' !important;
+  text-transform: initial !important;
+  font-size: 16px !important;
+  color: #125873;
+}
+
+// FOOTER CSS
+.footer-menu {
+  background: #00d9a6;
+  padding: 10px;
+}
+.footer-menu div {
+  color: #fff;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.footer-icons {
+  width: 25%;
+  display: inline-block;
+  text-align: center;
+}
+.footer-section {
+  border-top: 1px solid #eeeeee;
+  font-size: 10px;
+}
+.footer-section {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+ion-toolbar {
+  contain: none !important;
+}

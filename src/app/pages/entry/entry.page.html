@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-segment [(ngModel)]="activeTab">
+      <ion-segment-button value="signin">
+        <ion-label>LOG IN</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="signup">
+        <ion-label>REGISTER</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content-section">
+
+
+  <div [ngSwitch]="activeTab">
+    <div *ngSwitchCase="'signin'" ngSelected="selected">
+      <div class="ion-text-center ion-padding">
+        <img id="logo" src="/assets/img/logo-login.png" alt="">
+      </div>
+      <div class="content-form">
+        <form #f='ngForm' class="forms ion-padding">
+          <ion-list class="list-sec">
+
+            <ion-item lines="none" class="list-bg">
+              <ion-input [(ngModel)]="userSignIn.user_email" name="user_email" placeholder="Email" type="text" required></ion-input>
+            </ion-item>
+
+            <ion-item lines="none" class="list-bg">
+              <ion-icon slot="end" color="primary" name="eye" (click)="showPasswordText()"></ion-icon>
+              <ion-input [(ngModel)]="userSignIn.password" name="password" placeholder="Password" type="{{type}}" required></ion-input>
+            </ion-item>
+
+          </ion-list>
+
+          <div class="forgot-password" routerLink="/forgot-password" >
+            <span>Forgot Password?</span>
+          </div>
+
+          <div padding>
+            <ion-button shape="round" expand="full" color="secondary" block (click)="loginUser()" [disabled]="!f.valid">LOG IN</ion-button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+    <div *ngSwitchCase="'signup'">
+      <div class="ion-text-center ion-padding">
+        <img id="logo" src="/assets/img/logo-login.png" alt="">
+      </div>
+      <div class="content-form">
+        <form #f='ngForm' class="forms  ion-padding">
+          <ion-list class="list-sec">
+            <ion-item class="list-bg">
+              <ion-input [(ngModel)]="userSignUp.fullname" name="fullname" placeholder="Full Name" type="text" required></ion-input>
+            </ion-item>
+
+            <ion-item class="list-bg">
+              <ion-input [(ngModel)]="userSignUp.email" name="email" type="text" placeholder="Email" required></ion-input>
+            </ion-item>
+
+            <ion-item class="list-bg">
+              <ion-input [(ngModel)]="userSignUp.mobile_number" name="mobile_number" placeholder="Mobile Number" type="tel" required></ion-input>
+            </ion-item>
+
+            <ion-item class="list-bg">
+              <ion-input [(ngModel)]="userSignUp.password" name="password" type="password" placeholder="Password" required></ion-input>
+            </ion-item>
+
+            <ion-item class="list-bg">
+                <ion-input [(ngModel)]="userSignUp.confirm_password" (ionBlur)="checkPassword()" name="confirm_password" type="password" placeholder="Confirm Password" required></ion-input>
+            </ion-item>
+            <div *ngIf="password !== confirmPassword" class="alert alert-danger">
+              Password do not match!
+            </div>
+
+
+
+            <div class="list-bg-sec">
+              <ion-checkbox slot="start" [(ngModel)]="userSignUp.terms" name="terms" required></ion-checkbox>
+              <span  routerLink="/terms-conditions" class="label-text" color="primary">
+                Agree to <span class="terms">Terms & Conditions</span>
+              </span>
+            </div>
+
+          </ion-list>
+
+          <div padding>
+            <ion-button shape="round" expand="full" color="primary" block (click)="signupUser()" [disabled]="!f.valid">REGISTER</ion-button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>FAVOURITES</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if (favListings) {
+    <ng-container>
+      @for (item of favListings; track item?.id) {
+      <div class="post ion-padding-left-right">
+        <div class="border-bottom">
+          <div class="thumb" routerLink="/post-details/{{ item?.id }}">
+            @if (item?._embedded['wp:featuredmedia']) {
+            <img [src]="item._embedded['wp:featuredmedia'][0].source_url" alt="" width="100%">
+            }
+          </div>
+          <div class="post-content">
+            <span class="title" color="tertiary" routerLink="/post-details/{{ item?.id }}">{{ item?.title.rendered
+              }}</span><br>
+            <span class="desc" style="margin: 0px; padding: 0px;"
+              [innerHTML]="item?.content.rendered.substr(0, 90) + '...'"></span>
+            <span style="float: right; position: relative; top: -15px" (click)="removeFavourites({ favID: item.id })">Remove
+              <ion-icon name="trash-outline" slot=""></ion-icon></span>
+          </div>
+        </div>
+      </div>
+      }
+    </ng-container>
+  }
+  
+  @if(resultList == 'Empty') {
+    <ion-card class="favourites">
+      <ion-card-header>
+        <ion-card-title>Confirmation</ion-card-title>
+      </ion-card-header>
+    
+      <ion-card-content style="padding-left: 10px; padding-right: 10px" class="ion-padding">
+        There is currently no favourites at the moment!
+      </ion-card-content>
+    </ion-card>
+  }
+
+</ion-content>
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

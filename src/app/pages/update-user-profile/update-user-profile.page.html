@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>UPDATE PROFILE</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="form-container1">
+    <form #f='ngForm' class="forms">
+      <ion-list>
+
+        <ion-item>
+          <ion-icon name="person" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="user.first_name" name="first_name" type="text" placeholder="First name" required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="person" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="user.last_name" name="last_name" type="text" placeholder="Last name" required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="mail" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="user.user_email" name="user_email" type="email"
+            placeholder="Email Address" required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="phone-portrait-outline" slot="start" color="primary"></ion-icon>
+          <ion-input [(ngModel)]="user.mobile_number" name="mobile_number" type="tel" placeholder="Mobile Number"
+            required></ion-input>
+        </ion-item>
+
+
+      </ion-list>
+      <ion-input [(ngModel)]="user.user_id" name="user_id" type="hidden" placeholder="User ID"></ion-input>
+      <ion-button expand="block" fill="solid" (click)="updateProfile()" [disabled]="!f.valid" color="secondary" shape="" class="btns submit-btn"> <span>Update Profile</span>
+      </ion-button>
+    </form>
+  </div>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>>

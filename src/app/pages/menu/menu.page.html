@@ -1,0 +1,129 @@
+<ion-menu contentId='content'>
+  <ion-header class="ion-no-border">
+
+  </ion-header>
+
+  <ion-content>
+
+    <div id="profile-pic" class="ion-text-left ion-padding">
+      @if (image) {
+        <img src="{{ this.imgUrl }}/services/profile-photos/{{ image }}" alt="">
+      }
+      
+      @if (user?.profile_photo === '') {
+        <img src="assets/img/user-pic.png" alt="">
+      }      
+      
+      <p>{{ firstname }} {{ lastname }} <br> {{ user?.user_email }}</p>
+    </div>
+
+    <div class="menu-title ion-padding" color="primary">
+      MENU
+    </div>
+    <ion-list class="side-menu" lines="none">
+      <ion-menu-toggle auto-hide="false">
+        <ion-item (click)="loadPage({page: pages[0].url})">
+          <ion-label class="menu-label">{{pages[0].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[1].url})">
+          <ion-label class="menu-label">{{pages[1].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[2].url})">
+          <ion-label class="menu-label">{{pages[2].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[3].url})">
+          <ion-label class="menu-label">{{pages[3].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[4].url})">
+          <ion-label class="menu-label">{{pages[4].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[5].url})">
+          <ion-label class="menu-label">{{pages[5].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[6].url})">
+          <ion-label class="menu-label" [innerHtml]="pages[6].title"></ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[7].url})">
+          <ion-label class="menu-label">{{pages[7].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[8].url})">
+          <ion-label class="menu-label">{{pages[8].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[9].url})">
+          <ion-label class="menu-label">{{pages[9].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[10].url})">
+          <ion-label class="menu-label">{{pages[10].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[11].url})">
+          <ion-label class="menu-label">{{pages[11].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[12].url})">
+          <ion-label class="menu-label">{{pages[12].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[13].url})">
+          <ion-label class="menu-label">{{pages[13].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[14].url})">
+          <ion-label class="menu-label">{{pages[14].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle auto-hide="false">
+        <ion-item (click)="logOut()">
+          <ion-label class="menu-label">Logout</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+
+    <div class="menu-bg">
+      <img src="assets/img/menu-image.png" alt="">
+    </div>
+
+  </ion-content>
+
+</ion-menu>
+
+<ion-router-outlet id="content" main></ion-router-outlet>

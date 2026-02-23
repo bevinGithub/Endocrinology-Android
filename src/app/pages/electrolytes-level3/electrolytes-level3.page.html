@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ page?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (page?.title.rendered === 'High') {
+    <h5 class="ion-text-center">High or Normal PTH</h5>
+  } 
+  @if (page?.title.rendered === 'Normal') {
+    <h5 class="ion-text-center">High PTH</h5>
+  } 
+  @if(page?.title.rendered === 'Low'){
+    <h5 class="ion-text-center">High PTH</h5>
+  }
+  
+  
+  
+
+  <ng-container>
+    @if (page?.title.rendered === 'High') {
+      <ng-container>
+        @for (page of pages; track page?.id) {
+          <ion-card class="button-container" routerLink="/electrolytes-details/{{ page.id }}">
+            <ion-card-content class="ion-text-center ion-padding">
+              <span class="button-text">{{ page.title.rendered }}</span>
+            </ion-card-content>
+          </ion-card>
+        }
+      </ng-container>
+    }
+  </ng-container>
+
+  @if (page?.title.rendered === 'Normal') {
+    <ng-container>
+      <ng-container *ngFor="let page of pages">
+        @for (page of pages; track page?.id) {
+          <ion-card class="button-container" routerLink="/electrolytes-details/{{ page.id }}">
+            <ion-card-content class="ion-text-center ion-padding">
+              <span class="button-text">{{ page.title.rendered }}</span>
+            </ion-card-content>
+          </ion-card>
+        }
+      </ng-container>
+    </ng-container>
+  }
+  
+
+
+  @if(page?.title.rendered === 'Low') {
+    <ng-container>
+      <ion-card class="button-container" routerLink="/electrolytes-details/{{ pages[0]?.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ pages[0]?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+    
+    <h5 class="ion-text-center">{{ page?.label_four }}</h5>
+    <ng-container>
+      <ion-card class="button-container" routerLink="/electrolytes-details/{{ pages[1]?.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ pages[1]?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  }
+
+  @if(count > 0) {
+  <ng-container >
+    @if (page?.title.rendered === 'High') {
+      <div style="margin-bottom: 30px;" class="ion-text-center">
+        <h5>{{ page?.label_three }}</h5>
+        <span>{{ page?.label_four }}</span>
+      </div>
+    }
+      
+  </ng-container>
+  }
+
+  @if (page?.label_three === 'Sodium Level') {
+    <h5 class="ion-text-center">{{ page?.label_three }}</h5>
+    <ng-container>
+      @for(page of pages; track page?.id) {
+        <ion-card class="button-container" routerLink="/electrolytes-level4/{{ page?.id }}">
+          <ion-card-content class="ion-text-center ion-padding">
+            <span class="button-text">{{ page.title.rendered }}</span>
+          </ion-card-content>
+        </ion-card>
+      }
+    </ng-container>
+  }
+    
+
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

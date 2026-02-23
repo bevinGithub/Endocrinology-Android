@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>HOME SCREEN</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="ion-text-center ion-padding">
+    <img id="logo" src="/assets/img/logo-login.png" alt="">
+
+    <span style="display: block;"></span>
+    <img class="pe-logo" src="../../../assets/img/pe-logo.png" alt="">
+  </div>
+
+  <div class="ion-text-center">
+    <span color="secondary" class="division">DIVISION OF ENDOCRNOLOGY</span><br>
+    <span color="primary" class="hospital">GROOTE SCHUUR HOSPITAL</span>
+  </div>
+
+  <!-- DYNAMIC CONTENT -->
+  <div class="ion-padding-left-right ion-text-center">
+    <h5 class="ion-text-center">Welcome!</h5>
+    <div [innerHtml]="pageContent?.content.rendered"></div>
+  </div>
+
+  <div class="ion-text-center disclaimer" color="secondary" routerLink="/menu/disclaimer">
+    PLEASE READ THE DISCLAIMER
+  </div>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

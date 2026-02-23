@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ page?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ng-container *ngIf="page?.title.rendered === 'Approach to Hyperthyroidism'" >
+    <h5 class="ion-text-center">{{ page?.label_three }}</h5>
+
+    <ion-list >
+      <ion-item lines="none" *ngIf="page?.label_four" >
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ page?.label_four}}
+      </ion-item>
+      <ion-item lines="none" *ngIf="page?.label_three" >
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ page?.label_five}}
+      </ion-item>
+      <ion-item lines="none">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ page?.label_six}}
+      </ion-item>
+      <ion-item lines="none">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ page?.label_seven}}
+      </ion-item>
+    </ion-list>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Thyroid Function Tests'">
+    <h5 class="ion-text-center">{{ page?.label_three }}</h5>
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/thyroid-level4/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngFor="let page of pages">
+    <ng-container *ngIf="page?.title.rendered  === 'Yes'">
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+    <ng-container *ngIf="page?.title.rendered  === 'No'">
+      <ion-card class="button-container" routerLink="/thyroid-level4/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

@@ -1,0 +1,96 @@
+.ion-text-center p {
+  font-size: 14px;
+}
+.ion-text-center img {
+width: 40px;
+border-radius: 50%;
+}
+
+#profile-pic {
+  padding-top: 30px;
+  padding-bottom: 15px;
+  background: #0e080b;
+  background: url('../../../assets/img/menu-bg.png');
+  min-height: 160px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-bottom: 5px solid#00d9a6;
+}
+
+#profile-pic img {
+  width: 80px;
+  border-radius: 20px;
+}
+
+#profile-pic p {
+  color: #ffffff;
+}
+.item {
+  font-size: 12px;
+}
+.icon-small {
+  margin-right: 5px !important;
+}
+.item.sc-ion-label-md-h, .item .sc-ion-label-md-h {
+font-size: 13px !important;
+}
+
+.profile-center {
+  background: #fe1694;
+}
+.img-center {
+  border-radius: 50%;
+}
+.white-text {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.sub-list {
+  font-size: 13px;
+  display: inline-block;
+  margin-left: 45px;
+  position: relative;
+  margin-top: 10px !important;
+}
+
+.menu-bg {
+height: 150px;
+position: fixed;
+bottom: 0;
+left: 0;
+}
+
+.menu-bg img {
+  width: 100%;
+}
+
+.side-menu ion-icon {
+  color: #36abe0 !important;
+  font-size: 30px !important;
+  margin-right: 7px;
+}
+
+.menu-label {
+  text-transform: uppercase;
+  color:  #00d9a6;
+  font-style: normal;
+  font-weight: 600 !important;
+}
+
+.menu-title {
+  color: #125873;
+  font-family: 'Quicksand Bold';
+  font-style: bold;
+  font-weight: 700;
+}
+
+/* Portrait */
+@media only screen and (min-device-width: 360px) {
+  .side-menu ion-icon {
+      font-size: 18px !important;
+  }
+  .menu-bg {
+      height: 130px;
+  }
+}

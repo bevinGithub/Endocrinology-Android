@@ -1,0 +1,102 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ page?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ng-container *ngIf="page?.title.rendered === 'Potassium'">
+  <ng-container *ngFor="let page of pages" >
+    <ion-card class="button-container" routerLink="/electrolytes-details/{{ page.id }}">
+      <ion-card-content class="ion-text-center ion-padding">
+        <span class="button-text">{{ page.title.rendered }}</span>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+</ng-container>
+
+<ng-container *ngIf="page?.title.rendered === 'Phosphate'">
+  <ng-container *ngFor="let page of pages" >
+    <ion-card class="button-container" routerLink="/electrolytes-details/{{ page.id }}">
+      <ion-card-content class="ion-text-center ion-padding">
+        <span class="button-text">{{ page.title.rendered }}</span>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+</ng-container>
+
+<ng-container *ngIf="page?.title.rendered === 'Magnesium'">
+  <ng-container *ngFor="let page of pages" >
+    <ion-card class="button-container" routerLink="/electrolytes-details/{{ page.id }}">
+      <ion-card-content class="ion-text-center ion-padding">
+        <span class="button-text">{{ page.title.rendered }}</span>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+</ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Calcium'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/electrolytes-level3/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Sodium'">
+    <!-- <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/electrolytes-level3/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container> -->
+
+    <ng-container *ngIf="pages[0]" >
+      <ion-card class="button-container" routerLink="/electrolytes-level3/{{ pages[0].id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ pages[0]?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+    <ng-container *ngIf="pages[1]" >
+      <ion-card class="button-container" routerLink="/electrolytes-details/{{ pages[1].id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ pages[1]?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+    <ng-container *ngIf="pages[2]" >
+      <ion-card class="button-container" routerLink="/electrolytes-details/{{ pages[2].id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ pages[2]?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+    <ng-container *ngIf="pages[3]" >
+      <ion-card class="button-container" routerLink="/electrolytes-details/{{ pages[3].id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ pages[3]?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+  </ng-container>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

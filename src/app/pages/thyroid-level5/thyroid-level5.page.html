@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center' *ngIf="page?.title.rendered ==='Positive'" >POSITIVE TRAbs</ion-title>
+    <ion-title class='ion-text-center' *ngIf="page?.title.rendered ==='Negative'" >NEGATIVE TRAbs</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ng-container *ngIf="page?.title.rendered === 'Positive'">
+    <ng-container *ngFor="let page of pages" >
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text" [innerHtml]="page.title.rendered"></span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+<ng-container *ngIf="page?.title.rendered === 'Negative'" >
+  <h5 class="ion-text-center">{{ page?.label_three }}</h5>
+  <h5 class="ion-text-center">{{ page?.label_four }}</h5>
+  <ng-container *ngFor="let page of pages" >
+    <ion-card class="button-container" routerLink="/thyroid-level6/{{ page.id }}">
+      <ion-card-content class="ion-text-center ion-padding">
+        <span class="button-text">{{ page.title.rendered }}</span>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+</ng-container>
+
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

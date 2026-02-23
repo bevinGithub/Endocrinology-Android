@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>DISCLAIMER</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div color="dark" class="ion-text-center" [innerHtml]="pageData?.content.rendered"></div>
+</ion-content>

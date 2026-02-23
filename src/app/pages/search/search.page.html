@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>SEARCH</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="form-container ion-padding">
+    <form #f='ngForm' class="form-container1" (ngSubmit)="submitSearch(f)">
+      <ion-list>
+        <ion-item color="">
+          <ion-input [(ngModel)]="search.search_term" name="search_term" type="text" placeholder="Document Name"></ion-input>
+        </ion-item>
+
+      </ion-list>
+      <ion-button fill="outline" expand="block" type="submit" [disabled]="!f.valid" class="submit-btn" shape=""
+        color="medium"> <span class="btn-text">SUBMIT SEARCH</span>
+      </ion-button>
+
+    </form>
+</div>
+<div class="display: block; width: 100%; height: 10px"></div>
+<ion-grid>
+  <ion-row>
+    <ion-col>
+        <div style="width: 100%"></div>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+<div *ngFor="let item of subCategories">
+  <div class="post ion-padding-left-right" routerLink="/post-details/{{ item?.id }}">
+    <div class="border-bottom">
+      <div class="thumb">
+        @if (item?._embedded['wp:featuredmedia']) {
+          <img [src]="item._embedded['wp:featuredmedia'][0].source_url" alt="" width="100%">
+        }
+        
+      </div>
+      <div class="post-content">
+        <span class="title" color="tertiary">{{ item?.title.rendered }}</span><br>
+        <span class="desc" style="margin: 0px; padding: 0px;"
+          [innerHTML]="item?.content.rendered.substr(0, 90) + '...'">
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

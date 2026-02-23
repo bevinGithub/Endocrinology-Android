@@ -1,0 +1,44 @@
+.title-default, .toolbar-title {
+  text-transform: uppercase;
+  width: 80%;
+  font-size: 15px;
+}
+
+#logo {
+  width: 60%;
+}
+.pe-logo {
+  width: 40%;
+}
+h5 {
+  color: #00d9a6;
+  font-size: 24px !important;
+}
+
+.ion-padding-left-right {
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.disclaimer {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  color: #00d9a6;
+  font-family: 'Quicksand SemiBold' !important;
+  margin-bottom: 20px;
+}
+
+.division {
+  display: inline-block;
+  color: #00d9a6;
+  font-size: 14px;
+  font-family: 'Quicksand SemiBold' !important;
+}
+.hospital {
+  display: inline-block;
+  color: #125873;
+  font-size: 12px;
+  font-family: 'Quicksand SemiBold' !important;
+}

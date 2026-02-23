@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ page?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ng-container>
+    @for (page of pages; track page?.id) {
+      <ion-card class="button-container" routerLink="/bone-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    }
+  </ng-container>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

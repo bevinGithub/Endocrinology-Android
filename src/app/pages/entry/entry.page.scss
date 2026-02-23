@@ -1,0 +1,36 @@
+ion-content {
+  --background: #f7f7fa !important;
+}
+#logo {
+  width: 80%;
+}
+
+.list-sec {
+  background: #f7f7fa !important;
+}
+.list-bg {
+  border: 2px solid #cecece;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  background: #ffffff;
+}
+.label-text {
+  font-size: 13px;
+  font-weight: bold;
+  position: relative;
+  top: -5px;
+}
+.terms {
+  color: #5bdad9;
+}
+
+.forgot-password {
+  color: #5bdad9;
+  text-align: right;
+  margin-bottom: 15px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.segment-button-checked {
+  --indicator-height: 5px !important;
+}

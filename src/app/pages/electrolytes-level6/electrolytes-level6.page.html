@@ -1,0 +1,164 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ page?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- <h5 class="ion-text-center" *ngIf="page?.label_three" >{{ page?.label_three }}</h5>
+  <ng-container *ngFor="let page of pages" >
+    <ion-card class="button-container" routerLink="/electrolytes-level6/{{ page.id }}">
+      <ion-card-content class="ion-text-center ion-padding">
+        <span class="button-text">{{ page.title.rendered }}</span>
+      </ion-card-content>
+    </ion-card>
+  </ng-container> -->
+
+
+
+  <!-- +++++++++++++++++++++++++++ -->
+  <ng-container *ngIf="page?.title.rendered === 'Hypovolaemia'">
+    <h5 class="ion-text-left" *ngIf="page?.label_three">{{ page?.label_three }}</h5>
+
+    <ion-list>
+      <ion-item lines="none" *ngIf="pages[0]?.title?.rendered ">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[0]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[1]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[1]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[2]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[2]?.title.rendered }}
+      </ion-item>
+    </ion-list>
+
+    <h5 class="ion-text-left" *ngIf="page?.label_three">{{ page?.label_four }}</h5>
+
+    <ion-list>
+      <ion-item lines="none" *ngIf="pages[3]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[3]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[4]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[4]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[5]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[5]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[6]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[6]?.title.rendered }}
+      </ion-item>
+    </ion-list>
+
+  </ng-container>
+
+  <!-- EUVOLAEMIA -->
+  <ng-container *ngIf="page?.title.rendered === 'Euvolaemia'">
+
+    <h5 class="ion-text-left" *ngIf="page?.label_three">{{ page?.label_three }}</h5>
+
+    <ion-list>
+      <ion-item lines="none" *ngIf="pages[0]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[0]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[1]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[1]?.title.rendered }}
+      </ion-item>
+    </ion-list>
+
+
+    <h5 class="ion-text-left" *ngIf="page?.label_three">{{ page?.label_four }}</h5>
+
+    <ion-list>
+      <ion-item lines="none" *ngIf="pages[2]?.title.rendered" style="text-transform: uppercase;">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[2]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[3]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[3]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[4]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[4]?.title.rendered }}
+      </ion-item>
+    </ion-list>
+
+  </ng-container>
+
+  <!-- LOW -> HIGH -->
+  <ng-container *ngIf="page?.title.rendered === 'High'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/electrolytes-details/{{ page?.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <!-- LOW -> NORMAL -->
+  <ng-container *ngIf="page?.title.rendered === 'Normal'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/electrolytes-details/{{ page?.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page?.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Hypervolaemia'">
+
+    <h5 class="ion-text-left" *ngIf="page?.label_three">{{ page?.label_three }}</h5>
+
+
+    <ion-list>
+      <ion-item lines="none" *ngIf="pages[0]?.title?.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[0]?.title?.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[1]?.title?.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[1]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[2]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[2]?.title.rendered }}
+      </ion-item>
+      <ion-item lines="none" *ngIf="pages[3]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[3]?.title.rendered }}
+      </ion-item>
+    </ion-list>
+
+    <h5 class="ion-text-left" *ngIf="page?.label_three">{{ page?.label_four }}</h5>
+    <ion-list>
+      <ion-item lines="none" *ngIf="pages[4]?.title.rendered">
+        <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+        {{ pages[4]?.title.rendered }}
+      </ion-item>
+    </ion-list>
+
+
+  </ng-container>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

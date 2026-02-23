@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>PROFILE</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-grid>
+    <ion-row class="ion-border">
+      <ion-col size="3" class="profile-icon ion-text-center ion-no-padding">
+        @if(userInfo?.user.profile_photo === '') {
+          <img src="assets/img/user-pic.png" alt="">
+        }
+        @if (userInfo?.user.profile_photo !== '') {
+          <img style="width: 100%;" src="{{ url }}services/profile-photos/{{ userInfo?.user.profile_photo }}" alt="">
+        }
+      </ion-col>
+        <ion-col size="9" class="desc">
+          <span class="title">{{ userInfo?.profile[0] }} {{ userInfo?.profile[1] }}</span>
+
+          @if (userInfo?.profile[4]) {
+            <span class="last-login">
+              last login {{ userInfo?.profile[4] | date: 'MMM dd' }}
+            </span> 
+          }
+          <span class="edit-profile" routerLink="/update-user-profile/{{ userInfo?.user.ID }}">
+            <ion-icon name="create-outline"></ion-icon> Edit Profile
+          </span>
+        </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" class="ion-padding-10">
+
+        <div class="profile1">
+          <span class="section-title">User Details</span>
+          <div class="liner">
+            <div class="left">Name</div>
+            <div class="right">{{ userInfo?.profile[0] }}</div>
+          </div>
+          <div class="liner">
+            <div class="left">Surname</div>
+            <div class="right">{{ userInfo?.profile[1] }}</div>
+          </div>
+          <div class="liner">
+            <div class="left">Email</div>
+            <div class="right">{{ userInfo?.profile[2] }}</div>
+          </div>
+          <div class="liner">
+            <div class="left">Phone Number</div>
+            <div class="right">{{ userInfo?.profile[3] }}</div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <ion-button expand="block" color="secondary" routerLink="/reset-password">PASSWORD RESET</ion-button>
+    </ion-col>
+    <ion-col size="6">
+      <ion-button expand="block" color="secondary" routerLink="/profile-photo">UPLOAD PHOTO</ion-button>
+    </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

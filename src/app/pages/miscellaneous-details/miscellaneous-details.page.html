@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ page?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ng-container *ngIf="page?.category_name_one">
+    @if (showCardinal1) {
+    <ion-button expand="full" color="tertiary" (click)="viewCardinalPoints()">Cardinal Points
+      <ion-icon slot="end" color="light" name="chevron-forward-circle-outline"></ion-icon>
+    </ion-button>
+    }
+    
+    @if (showCardinal2) {
+    <ion-button expand="full" color="tertiary" (click)="closeCardinalPoints()">
+      Cardinal Points
+      <ion-icon slot="end" color="light" name="chevron-down-circle-outline"></ion-icon>
+    </ion-button>
+    }
+    @if (showCard2) {
+    <div class="management">
+      <ng-container *ngFor="let item of cardinalPoints">
+        <div class="post ion-padding-left-right" routerLink="/post-details/{{ item?.id }}">
+          <div class="border-bottom">
+            <div class="thumb">
+              <img *ngIf="item?._embedded['wp:featuredmedia']" [src]="item._embedded['wp:featuredmedia'][0].source_url"
+                alt="" width="100%">
+            </div>
+            <div class="post-content">
+              <span class="title" color="tertiary">{{ item?.title.rendered }}</span><br>
+              <span class="desc" style="margin: 0px; padding: 0px;"
+                [innerHTML]="item?.content.rendered.substr(0, 90) + '...'"></span>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    }
+  </ng-container>
+
+  <ng-container *ngIf="page?.category_name_two" >
+    @if (showMgt1) {
+    <ion-button expand="full" color="tertiary" (click)="viewManagement()">
+      Management <ion-icon slot="end" color="light" name="chevron-forward-circle-outline"></ion-icon>
+    </ion-button>
+    }
+    
+    @if(showMgt2) {
+    <ion-button expand="full" color="tertiary" (click)="closeManagementBtn()">
+      Management <ion-icon slot="end" color="light" name="chevron-down-circle-outline"></ion-icon>
+    </ion-button>
+    }
+    @if (showMgtCard2) {
+      <div class="management">
+        <ng-container *ngFor="let item of management">
+          <div class="post  ion-padding-left-right" routerLink="/post-details/{{ item?.id }}">
+            <div class="border-bottom">
+              <div class="thumb">
+                <img *ngIf="item?._embedded['wp:featuredmedia']" [src]="item._embedded['wp:featuredmedia'][0].source_url"
+                  alt="" width="100%">
+              </div>
+              <div class="post-content">
+                <span class="title" color="tertiary">{{ item?.title.rendered }}</span><br>
+                <span class="desc" [innerHTML]="item?.content.rendered.substr(0, 90) + '...'"></span>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    }
+  </ng-container>
+
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

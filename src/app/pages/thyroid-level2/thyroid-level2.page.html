@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ page?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ng-container *ngIf="page?.title.rendered === 'Thyroid Function'">
+    <ng-container *ngFor="let page of pages">
+        <ng-container *ngIf="page?.title.rendered !== 'Inappropriate TSH Syndrome'" >
+          <ion-card class="button-container" routerLink="/thyroid-level3/{{ page.id }}">
+            <ion-card-content class="ion-text-center ion-padding">
+              <span class="button-text">{{ page.title.rendered }}</span>
+            </ion-card-content>
+          </ion-card>
+        </ng-container>
+        <ng-container *ngIf="page?.title.rendered === 'Inappropriate TSH Syndrome'" >
+          <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+            <ion-card-content class="ion-text-center ion-padding">
+              <span class="button-text">{{ page.title.rendered }}</span>
+            </ion-card-content>
+          </ion-card>
+        </ng-container>
+
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Hyperthyroidism'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text" [innerHtml]="page.title.rendered"></span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Hypothyroidism'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Other Causes of Abnormal Thyroid Function'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Thyroid Nodule'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Thyroid Disease in Pregnancy'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="page?.title.rendered === 'Drugs and The Thyroid Gland'">
+    <ng-container *ngFor="let page of pages">
+      <ion-card class="button-container" routerLink="/thyroid-details/{{ page.id }}">
+        <ion-card-content class="ion-text-center ion-padding">
+          <span class="button-text">{{ page.title.rendered }}</span>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>SPONSORS</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ng-container *ngFor="let item of posts">
+    <div class="post  ion-padding-left-right" routerLink="/sponsor-details/{{ item?.id }}">
+      <div class="border-bottom">
+        <div class="thumb">
+          @if (item?._embedded['wp:featuredmedia']) {
+            <img [src]="item._embedded['wp:featuredmedia'][0].source_url" alt="" width="100%">
+          }
+        </div>
+        <div class="post-content ion-padding">
+          <span class="title" color="tertiary">{{ item?.title.rendered }}</span><br>
+          <span class="desc" [innerHTML]="item?.content.rendered.substr(0, 90) + '...'"></span>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

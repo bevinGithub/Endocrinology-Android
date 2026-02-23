@@ -1,0 +1,28 @@
+.header-img {
+  width: 100% !important;
+}
+.spacer {
+  height: 50px;
+}
+.pe-logo {
+  width: 40%;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.btn-size {
+  margin-bottom: 15px;
+}
+
+.disclaimer {
+  display: inline-block;
+  color: #00d9a6;
+  font-size: 12px;
+  font-family: "Quicksand SemiBold" !important;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024) {
+  .header-img {
+    width: 100% !important;
+  }
+}

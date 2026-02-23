@@ -1,0 +1,57 @@
+.item-input, .in-list {
+  border: 1px solid #cecece;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+
+.thumb {
+  width: 25%;
+  display: inline-block;
+}
+
+.thumb img {
+  border: 2px solid #20d0ce;
+  border-radius: 12px;
+  width: 60px;
+  position: relative;
+  top: -25px
+}
+
+.title {
+  font-size: 14px;
+  color: #20d0ce;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.post-content {
+  width: 75%;
+  display: inline-block;
+}
+
+.desc {
+  position: relative;
+  top: -13px;
+}
+
+.post {
+  border-bottom: 1px solid #cecece dashed;
+}
+.desc p, span p, p {
+    margin: 0px !important;
+    padding: 0px !important;
+}
+
+.ion-padding-left-right {
+  padding-top: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 0px;
+  border-bottom: 2px solid dashed;
+  border-color: #cecece !important;
+}
+
+.border-bottom {
+  border-bottom: 2px dashed #cecece ;
+}

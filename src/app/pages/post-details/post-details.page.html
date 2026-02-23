@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>{{ post?.title.rendered }}</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content ion-padding">
+    <img class="post-image" [src]="post?._embedded['wp:featuredmedia']['0'].source_url" />
+
+    <br> <br>
+    <div class="title-section">{{ post?.title.rendered }}</div>
+
+    <span *ngIf="post?.author_details" ><b>Author: </b> {{ post?.author_details }} <br></span>
+    <span *ngIf=" post?.disease" ><b>Disease: </b> {{ post?.disease }} <br></span>
+    <span *ngIf="post?.organ" ><b>Organ: </b> {{ post?.organ }}</span>
+    <p [innerHTML]="post?.content.rendered"></p>
+    <ion-button color="secondary" fill="solid" expand="block" (click)="addToFavourites({ data: post})" >Add To Favourites</ion-button>
+  </div>
+
+</ion-content>
+
+<footer>
+  <app-footer-menu></app-footer-menu>
+</footer>

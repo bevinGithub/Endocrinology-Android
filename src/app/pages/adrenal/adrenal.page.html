@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start" class="menu-btn">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class='ion-text-center'>ADRENAL</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @for(page of pages; track page?.ID) {
+  <ion-card class="button-container" routerLink="/adrenals-level2/{{ page.id }}">
+    <ion-card-content class="ion-text-center ion-card-padding">
+      <span class="button-text">{{ page.title.rendered }}</span>
+    </ion-card-content>
+  </ion-card>
+  }
+
+</ion-content>
+
+<footer>
+<app-footer-menu></app-footer-menu>>
+</footer>

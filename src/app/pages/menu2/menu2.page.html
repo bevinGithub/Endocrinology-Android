@@ -1,0 +1,45 @@
+<ion-menu contentId='content2'>
+  <ion-header class="ion-no-border">
+
+  </ion-header>
+
+  <ion-content>
+
+    <div id="profile-pic" class="ion-text-center">
+    </div>
+
+    <ion-list class="side-menu" lines="none">
+      <ion-menu-toggle auto-hide="false">
+        <ion-item (click)="loadPage({page: pages[0].url})">
+          <ion-label class="menu-label">{{pages[0].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[1].url})">
+          <ion-label class="menu-label">{{pages[1].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[2].url})">
+          <ion-label class="menu-label">{{pages[2].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle>
+        <ion-item (click)="loadPage({page: pages[3].url})">
+          <ion-label class="menu-label">{{pages[3].title}}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+
+    <div class="menu-bg">
+      <img src="assets/img/menu-image.png" alt="">
+    </div>
+
+  </ion-content>
+
+</ion-menu>
+
+<ion-router-outlet id="content2" main></ion-router-outlet>
